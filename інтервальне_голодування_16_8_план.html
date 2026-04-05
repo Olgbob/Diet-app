@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>16:8 App</title>
+<style>
+  body{margin:0;font-family:Arial;background:#f2f4f7;color:#1f2d3d}
+  .app{max-width:420px;margin:auto;background:#fff;min-height:100vh}
+  header{padding:15px;text-align:center;background:#2ecc71;color:#fff;font-weight:bold}
+  .tabs{display:flex;border-bottom:1px solid #ddd}
+  .tab{flex:1;text-align:center;padding:10px;cursor:pointer}
+  .active{background:#2ecc71;color:#fff}
+  .content{padding:15px}
+  .card{background:#fafafa;padding:10px;margin-bottom:10px;border-radius:10px}
+  input{width:100%;padding:8px;margin-top:5px}
+  button{margin-top:10px;padding:10px;width:100%;background:#2ecc71;color:#fff;border:none;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>🔥 Мій план 16:8</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab(0)">📋 План</div>
+  <div class="tab" onclick="showTab(1)">🍽️ Меню</div>
+  <div class="tab" onclick="showTab(2)">✅ День</div>
+  <div class="tab" onclick="showTab(3)">⚖️ Вага</div>
+</div>
+
+<div class="content" id="tab0">
+  <div class="card">
+    ⏰ 12:00–20:00 їжа<br>💧 Вода, кава без цукру<br>🥩 Білок кожен прийом
+  </div>
+  <div class="card">
+    ❌ Без цукру, перекусів, фастфуду
+  </div>
+  <div class="card">
+    🚴‍♀️ 4×/тиждень по 30 хв
+  </div>
+</div>
+
+<div class="content" id="tab1" style="display:none">
+  <div class="card">🥚 Яйця + овочі</div>
+  <div class="card">🍗 Курка / хек + буряк</div>
+  <div class="card">🧀 Творог / кефір</div>
+  <div class="card">🍎 1 фрукт/день</div>
+  <div class="card">🍷 П'ятниця: вино + сир + овочі</div>
+</div>
+
+<div class="content" id="tab2" style="display:none">
+  <div class="card">
+    <label><input type="checkbox"> Дотрималась 16:8</label><br>
+    <label><input type="checkbox"> Без перекусів</label><br>
+    <label><input type="checkbox"> Тренування</label><br>
+    <label><input type="checkbox"> Вода 1.5л+</label>
+  </div>
+</div>
+
+<div class="content" id="tab3" style="display:none">
+  <div class="card">
+    Введи вагу:
+    <input type="number" id="weight" placeholder="Наприклад 84">
+    <button onclick="saveWeight()">Зберегти</button>
+    <p id="history"></p>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showTab(i){
+  document.querySelectorAll('.content').forEach((e,idx)=>{
+    e.style.display = idx===i?'block':'none'
+  })
+  document.querySelectorAll('.tab').forEach((e,idx)=>{
+    e.classList.toggle('active', idx===i)
+  })
+}
+
+function saveWeight(){
+  let w = document.getElementById('weight').value
+  if(!w) return
+  let data = JSON.parse(localStorage.getItem('weights')||'[]')
+  data.push({date:new Date().toLocaleDateString(), w})
+  localStorage.setItem('weights', JSON.stringify(data))
+  render()
+}
+
+function render(){
+  let data = JSON.parse(localStorage.getItem('weights')||'[]')
+  document.getElementById('history').innerHTML = data.map(d=>`${d.date}: ${d.w} кг`).join('<br>')
+}
+render()
+</script>
+
+</body>
+</html>
